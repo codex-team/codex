@@ -1,13 +1,15 @@
 /**
  * Layout rules
  */
-@define-mixin entry-column-width {
-    max-width: var(--article-max-width);
+:root {
+    --entry-column-width: {
+        max-width: var(--article-max-width);
 
-    @media (--mobile) {
-        padding-left: 20px;
-        padding-right: 20px;
-    }
+        @media (--mobile) {
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+    };
 }
 
 /**
@@ -59,7 +61,7 @@
     * Article information: author, date
     */
     &__info {
-        @mixin entry-column-width;
+        @apply --entry-column-width;
 
         margin: 0 auto 40px;
         display: flex;
@@ -71,7 +73,7 @@
     }
 
     &__author {
-        @mixin clearfix;
+        @apply --clearfix;
 
         white-space: nowrap;
 
@@ -84,7 +86,7 @@
             margin-top: -3px;
             float: left;
 
-            @mixin image-placeholder;
+            @apply --image-placeholder;
 
             @media (--mobile) {
                 width: 40px;
@@ -147,7 +149,7 @@
     }
 
     .sharing {
-        @mixin entry-column-width;
+        @apply --entry-column-width;
 
         margin: 40px auto;
 
@@ -200,7 +202,7 @@
     ul,
     ol,
     blockquote {
-        @mixin entry-column-width;
+        @apply --entry-column-width;
     }
 
     h1,
@@ -247,7 +249,7 @@
  * =========================
  */
 .article-image {
-    @mixin entry-column-width;
+    @apply --entry-column-width;
 
     margin: 40px auto;
     text-align: center;
@@ -301,7 +303,7 @@
  * =========================
  */
 .article-code {
-    @mixin entry-column-width;
+    @apply --entry-column-width;
 
     margin: 40px auto;
     border: 1px solid #e4e4e4;
@@ -540,7 +542,7 @@
  * ==================
  */
 .article-table {
-    @mixin entry-column-width;
+    @apply --entry-column-width;
 
     margin: 20px auto;
     table-layout: fixed;
@@ -560,7 +562,7 @@
  * ==================
  */
 .article-embed {
-    @mixin entry-column-width;
+    @apply --entry-column-width;
 
     margin: 20px auto;
 

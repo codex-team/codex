@@ -3,9 +3,9 @@ plugins:
     # https://github.com/postcss/postcss-import
     postcss-import: {}
 
-    # Reusable blocks of styles via @define-mixin and @mixin rules
-    # https://github.com/postcss/postcss-mixins
-    postcss-mixins: {}
+    # Apply custom property sets via @apply rule
+    # https://github.com/pascalduez/postcss-apply
+    postcss-apply: {}
 
     # PostCSS Nested ancestors helper
     # https://github.com/toomuchdesign/postcss-nested-ancestors
