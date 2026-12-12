@@ -6,8 +6,8 @@
         <a class="site-header__menu-item" href="/articles">
             Articles
         </a>
-        <a class="site-header__social mobile-hide" href="//vk.com/codex_team" target="_blank">
-            <i class="icon-vkontakte"></i>
+        <a class="site-header__social mobile-hide" href="https://github.com/codex-team/" target="_blank">
+            <i class="icon-github-circled"></i>
         </a>
         <? if ($user->id): ?>
             <div class="site-header__right">
@@ -31,7 +31,6 @@
             </div>
         <? else: ?>
             <a class="site-header__right site-header__login fl_r" href="/auth/github" rel="nofollow">
-                <i class="site-header__github-icon icon-github-circled"></i>
                 Login
             </a>
         <? endif ?>

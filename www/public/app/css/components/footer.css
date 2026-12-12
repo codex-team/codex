@@ -71,4 +71,12 @@
     .disclaimer {
         opacity: 0.5;
     }
+
+    &__x-icon {
+        width: 1em;
+        height: 1em;
+        margin: 0 0.2em;
+        vertical-align: -0.15em;
+        fill: currentColor;
+    }
 }

@@ -1,4 +1,4 @@
-/**
+    /**
 * Site header
 * @since 12 jul 2017, 11:30
 */
@@ -37,8 +37,13 @@
     &__social {
         position: absolute;
         left: 50%;
-        transform: translate(-50%, -2px);
-        font-size: 1.4em;
+        transform: translate(-50%);
+        font-size: 1.8em;
+        color: #000;
+
+        &:hover {
+            color: #000;
+        }
     }
 
     &__github-icon {
