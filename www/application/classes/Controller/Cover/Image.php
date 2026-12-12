@@ -62,14 +62,14 @@ class Controller_Cover_Image extends Controller_Base_preDispatch
 
     private function background($image = null)
     {
-        $cover = new \SocialCoversGenerator\Generator($this->width, $this->height, self::BACKGROUND_COLOR);
+        $cover = new \SocialMediaImageGenerator\Generator($this->width, $this->height, self::BACKGROUND_COLOR);
 
         try {
             if ($image) {
-                $background = new \SocialCoversGenerator\Types\BackgroundImage();
+                $background = new \SocialMediaImageGenerator\Types\BackgroundImage();
                 $background->setPath($image);
 
-                $blackout = new \SocialCoversGenerator\Properties\Blackout();
+                $blackout = new \SocialMediaImageGenerator\Properties\Blackout();
                 $blackout->setColor('#000000');
                 $blackout->setOpacity(0.7);
 
@@ -79,7 +79,7 @@ class Controller_Cover_Image extends Controller_Base_preDispatch
                 throw new Exception('Image is missing');
             }
         } catch (\Exception $e) {
-            $background = new \SocialCoversGenerator\Types\Background();
+            $background = new \SocialMediaImageGenerator\Types\Background();
         }
 
         $background->setColor(self::BACKGROUND_COLOR);
@@ -145,20 +145,20 @@ class Controller_Cover_Image extends Controller_Base_preDispatch
         /**
          * Title
          */
-        $title = new \SocialCoversGenerator\Types\Text();
+        $title = new \SocialMediaImageGenerator\Types\Text();
         $title->setMaxWidth($this->width - self::PADDING*5);
-        $title->setAlignment(\SocialCoversGenerator\Types\Text::ALIGN_LEFT);
+        $title->setAlignment(\SocialMediaImageGenerator\Types\Text::ALIGN_LEFT);
         $title->setMaxNumberOfLines(3);
         $title->setText($article->title);
 
-        $font = new \SocialCoversGenerator\Properties\Font();
+        $font = new \SocialMediaImageGenerator\Properties\Font();
         $font->setColor($font_color);
         $font->setFile(sprintf('%spublic/fonts/Roboto/%s', DOCROOT, 'Roboto-Black.ttf'));
         $font->setSize(48);
 
         $title->setFont($font);
 
-        $magnetic = new \SocialCoversGenerator\Properties\Magnetic();
+        $magnetic = new \SocialMediaImageGenerator\Properties\Magnetic();
         $magnetic->setLeft(self::PADDING);
         $magnetic->setTop(self::PADDING);
         $magnetic->setToLayer('background');
@@ -172,14 +172,14 @@ class Controller_Cover_Image extends Controller_Base_preDispatch
          */
         $author_photo_url = substr($article->author->photo, 0, 4) !== 'http' ? sprintf('%s%s', DOCROOT, $article->author->photo) : $article->author->photo;
 
-        $author_image = new \SocialCoversGenerator\Types\Image();
+        $author_image = new \SocialMediaImageGenerator\Types\Image();
         $author_image->setPath($author_photo_url);
         $author_image->setWidth(50);
         $author_image->setHeight(50);
         $author_image->setRoundCorners(25);
         $author_image->setName('author_image');
 
-        $magnetic = new \SocialCoversGenerator\Properties\Magnetic();
+        $magnetic = new \SocialMediaImageGenerator\Properties\Magnetic();
         $magnetic->setLeft(self::PADDING);
         $magnetic->setBottom(- 55 - 50);
         $magnetic->setToLayer('background');
@@ -191,20 +191,20 @@ class Controller_Cover_Image extends Controller_Base_preDispatch
         /**
          * Author name
          */
-        $author_name = new \SocialCoversGenerator\Types\Text();
+        $author_name = new \SocialMediaImageGenerator\Types\Text();
         $author_name->setMaxWidth(500);
-        $author_name->setAlignment(\SocialCoversGenerator\Types\Text::ALIGN_LEFT);
+        $author_name->setAlignment(\SocialMediaImageGenerator\Types\Text::ALIGN_LEFT);
         $author_name->setMaxNumberOfLines(1);
         $author_name->setText(mb_strtoupper($article->author->name));
 
-        $font = new \SocialCoversGenerator\Properties\Font();
+        $font = new \SocialMediaImageGenerator\Properties\Font();
         $font->setColor($font_color);
         $font->setFile(sprintf('%spublic/fonts/Roboto/%s', DOCROOT, 'Roboto-Bold.ttf'));
         $font->setSize(28);
 
         $author_name->setFont($font);
 
-        $magnetic = new \SocialCoversGenerator\Properties\Magnetic();
+        $magnetic = new \SocialMediaImageGenerator\Properties\Magnetic();
         $magnetic->setRight(15);
         $magnetic->setVerticalCenter(true);
         $magnetic->setToLayer('author_image');

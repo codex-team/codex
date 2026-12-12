@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "f39a76abb25f759f72cbd73abf8316a0",
+    "content-hash": "282fe2aaceb9c49bfb7db28c56b8277b",
     "packages": [
         {
             "name": "aws/aws-crt-php",
@@ -814,27 +814,30 @@
             "time": "2026-07-06T18:56:19+00:00"
         },
         {
-            "name": "pavelzotikov/social-covers-generator",
-            "version": "dev-first-version",
+            "name": "pavelzotikov/social-media-image-generator",
+            "version": "1.1.5",
             "source": {
                 "type": "git",
-                "url": "https://bitbucket.org/pavelzotikov/social-covers-generator.git",
-                "reference": "1dff837b2949eee8cf9e9006fd3a96d1feb7d938"
+                "url": "https://github.com/pavelzotikov/social-media-image-generator.git",
+                "reference": "973fde549fad0309f504c55aa5095a379bc49cea"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://bitbucket.org/pavelzotikov/social-covers-generator/get/1dff837b2949eee8cf9e9006fd3a96d1feb7d938.zip",
-                "reference": "1dff837b2949eee8cf9e9006fd3a96d1feb7d938",
+                "url": "https://api.github.com/repos/pavelzotikov/social-media-image-generator/zipball/973fde549fad0309f504c55aa5095a379bc49cea",
+                "reference": "973fde549fad0309f504c55aa5095a379bc49cea",
                 "shasum": ""
             },
             "require": {
+                "ext-imagick": "*",
                 "php": ">=7.1.0"
             },
-            "default-branch": true,
+            "require-dev": {
+                "phpunit/phpunit": "^7"
+            },
             "type": "library",
             "autoload": {
                 "psr-0": {
-                    "SocialCoversGenerator": "src/"
+                    "SocialMediaImageGenerator": "src/"
                 }
             },
             "notification-url": "https://packagist.org/downloads/",
@@ -847,15 +850,19 @@
                     "email": "pavelzotikov@gmail.com"
                 }
             ],
-            "description": "Создание картинок для соц. сетей",
-            "homepage": "https://bitbucket.org/pavelzotikov/social-covers-generator",
+            "description": "Engine for Social Media Image Generator",
+            "homepage": "https://github.com/pavelzotikov/social-media-image-generator",
             "keywords": [
-                "social-covers-generator"
+                "image",
+                "media",
+                "social",
+                "social-media-image-generator"
             ],
             "support": {
-                "source": "https://bitbucket.org/pavelzotikov/social-covers-generator/src/1dff837b2949eee8cf9e9006fd3a96d1feb7d938/?at=first-version"
+                "issues": "https://github.com/pavelzotikov/social-media-image-generator/issues",
+                "source": "https://github.com/pavelzotikov/social-media-image-generator/tree/1.1.5"
             },
-            "time": "2018-07-23T16:51:22+00:00"
+            "time": "2025-01-14T18:03:44+00:00"
         },
         {
             "name": "psr/http-client",
@@ -1615,9 +1622,7 @@
     "packages-dev": [],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {
-        "pavelzotikov/social-covers-generator": 20
-    },
+    "stability-flags": {},
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
