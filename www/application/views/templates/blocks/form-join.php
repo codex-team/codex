@@ -1,3 +1,4 @@
+<? if ($isAdmissionOpen): ?>
 <? if ( !$request ): ?>
     <form class="join-page__form" id="joinForm" method="post" action="/process-join-form">
 
@@ -73,3 +74,12 @@
         {}
     </textarea>
 </div>
+<? else: ?>
+    <div class="join-page__success join-page__success--compact">
+        <? if (LANG == 'en'): ?>
+            Applications are not being accepted at the moment
+        <? else: ?>
+            Заявки в данный момент не принимаются
+        <? endif ?>
+    </div>
+<? endif ?>

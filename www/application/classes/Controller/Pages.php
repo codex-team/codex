@@ -82,6 +82,21 @@ class Controller_Pages extends Controller_Base_preDispatch
     {
         $this->auto_render = false;
 
+        if (!$this->isAdmissionOpen) {
+            $message = 'Заявки в данный момент не принимаются';
+
+            if (LANG == 'en') {
+                $message = 'Applications are not being accepted at the moment';
+            }
+
+            $this->sendAjaxResponse(array(
+                'message' => $message,
+                'success' => 0
+            ));
+
+            return;
+        }
+
         if (!$this->request->is_ajax()) {
             $this->sendAjaxResponse(array(
                 'message' => 'Request is not ajax.',

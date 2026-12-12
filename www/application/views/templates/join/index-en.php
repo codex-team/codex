@@ -76,9 +76,11 @@
         <p>
             The key factor is your enthusiasm. In exchange, you will get a huge amount of experience, new skills, interesting and hard projects, an opportunity to take part in creating and launching world market products.
         </p>
+        <? if ($isAdmissionOpen): ?>
         <p>
             To apply, enter email, so we can contact you, and fill a little form. Also, please write where are you from.
         </p>
+        <? endif ?>
         <!--
         <section class="join-component join-component--compact">
             <div class="join-component__label">
