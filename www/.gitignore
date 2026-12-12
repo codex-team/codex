@@ -7,6 +7,8 @@ vendor/*
 
 node_modules/
 
+public/build/*.map
+
 public/extensions/codex.editor/
 
 .DS_Store
