@@ -16,6 +16,13 @@ class Controller_Base_preDispatch extends Template
     protected $user;
 
     /**
+     * Join intake. false hides the forms and rejects submissions.
+     *
+     * @var bool
+     */
+    protected $isAdmissionOpen = false;
+
+    /**
      * The before() method is called before your controller action.
      * In our template controller we override this method so that we can
      * set up default values. These variables are then available to our
@@ -202,6 +209,7 @@ class Controller_Base_preDispatch extends Template
 
         View::set_global('user', $this->user);
         View::set_global('auth', $auth);
+        View::set_global('isAdmissionOpen', $this->isAdmissionOpen);
     }
 
     /**

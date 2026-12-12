@@ -271,15 +271,16 @@
                 Заявка на вступление
             </h2>
 
-            <? if ( empty($request) ): ?>
-                <div class="lab-page__section-description">
-                    Если вы хотите вступить в CodeX, заполните небольшую анкету, и мы с вами свяжемся.
-                </div>
-            <? endif; ?>
+            <? if ($isAdmissionOpen): ?>
+                <? if ( empty($request) ): ?>
+                    <div class="lab-page__section-description">
+                        Если вы хотите вступить в CodeX, заполните небольшую анкету, и мы с вами свяжемся.
+                    </div>
+                <? endif; ?>
 
-            <div class="lab-page__section-content">
-            <? if ( !$request ): ?>
-                <form class="lab-page__form" id="joinForm" method="post" action="/process-join-form" data-loading="false">
+                <div class="lab-page__section-content">
+                    <? if ( !$request ): ?>
+                        <form class="lab-page__form" id="joinForm" method="post" action="/process-join-form" data-loading="false">
                             <input type="hidden" name="csrf" value="<?= Security::token() ?>">
 
                             <? /*if ($user->id): ?>
@@ -289,23 +290,21 @@
                                 </div>
                             <? else:*/?>
 
+                            <div>
+                                <label for="name">Имя</label><br>
+                                <input name="name" type="text" required />
+                            </div>
 
-                                <div>
-                                    <label for="name">Имя</label><br>
-                                    <input name="name" type="text" required />
-                                </div>
-
-                                <div>
-                                    <label for="email">Telegram для связи</label><br>
-                                    <input name="email" type="text" required />
-                                </div>
+                            <div>
+                                <label for="email">Telegram для связи</label><br>
+                                <input name="email" type="text" required />
+                            </div>
                             <?// endif ?>
 
                             <div>
                                 <label for="skills">Расскажите о ваших навыках</label><br>
                                 <textarea name="skills" id="skills-textarea" cols="30" rows="3" required></textarea>
                             </div>
-
 
                             <div>
                                 <label for="wishes">Чем вы хотите заниматься в CodeX</label><br>
@@ -321,26 +320,35 @@
                                     </span>
                                 </button>
                             </div>
-                    </form>
-                <? endif ; ?>
+                        </form>
+                    <? endif ; ?>
 
-                <div class="lab-page__form-success" id="success-message-banner" <?= !$request ? 'hidden' : '' ?>>
+                    <div class="lab-page__form-success" id="success-message-banner" <?= !$request ? 'hidden' : '' ?>>
+                        <p>
+                            ✅ Ваша заявка отправлена.
+                        </p>
+                        <p>
+                            Подписывайтесь на <a href="https://t.me/+4MAinEkJkS5lZDRi" target="_blank">
+                                <svg width="139" height="116" viewBox="0 0 139 116" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M9.55425 49.5936C46.8742 33.3376 71.7543 22.6196 84.1943 17.4416C119.754 2.65561 127.134 0.0876171 131.954 0.000771265C133.014 -0.0163829 135.374 0.245616 136.914 1.49162C138.194 2.54162 138.554 3.96161 138.734 4.95761C138.894 5.95361 139.114 8.22361 138.934 9.99561C137.014 30.2356 128.674 79.3516 124.434 102.022C122.654 111.614 119.114 114.83 115.694 115.144C108.254 115.828 102.614 110.232 95.4143 105.514C84.1543 98.1276 77.7942 93.5316 66.8542 86.3256C54.2142 77.9976 62.4143 73.4196 69.6143 65.9396C71.4943 63.9816 104.254 34.1916 104.874 31.4896C104.954 31.1516 105.034 29.8916 104.274 29.2276C103.534 28.5616 102.434 28.7896 101.634 28.9696C100.494 29.2256 82.5142 41.1216 47.6342 64.6556C42.5342 68.1636 37.9142 69.8736 33.7542 69.7836C29.1942 69.6856 20.3943 67.1996 13.8543 65.0756C5.85425 62.4696 -0.525752 61.0916 0.0342482 56.6656C0.314248 54.3616 3.49425 52.0036 9.55425 49.5936Z"/>
+                                </svg>
 
-                    <p>
-                        ✅ Ваша заявка отправлена.
-                    </p>
-                    <p>
-                        Подписывайтесь на <a href="https://t.me/+4MAinEkJkS5lZDRi" target="_blank">
-                            <svg width="139" height="116" viewBox="0 0 139 116" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M9.55425 49.5936C46.8742 33.3376 71.7543 22.6196 84.1943 17.4416C119.754 2.65561 127.134 0.0876171 131.954 0.000771265C133.014 -0.0163829 135.374 0.245616 136.914 1.49162C138.194 2.54162 138.554 3.96161 138.734 4.95761C138.894 5.95361 139.114 8.22361 138.934 9.99561C137.014 30.2356 128.674 79.3516 124.434 102.022C122.654 111.614 119.114 114.83 115.694 115.144C108.254 115.828 102.614 110.232 95.4143 105.514C84.1543 98.1276 77.7942 93.5316 66.8542 86.3256C54.2142 77.9976 62.4143 73.4196 69.6143 65.9396C71.4943 63.9816 104.254 34.1916 104.874 31.4896C104.954 31.1516 105.034 29.8916 104.274 29.2276C103.534 28.5616 102.434 28.7896 101.634 28.9696C100.494 29.2256 82.5142 41.1216 47.6342 64.6556C42.5342 68.1636 37.9142 69.8736 33.7542 69.7836C29.1942 69.6856 20.3943 67.1996 13.8543 65.0756C5.85425 62.4696 -0.525752 61.0916 0.0342482 56.6656C0.314248 54.3616 3.49425 52.0036 9.55425 49.5936Z"/>
-                            </svg>
-
-                            CodeX Intake
-                        </a> — канал для вступающих в CodeX. Там будет вся информация.
-                    </p>
-
+                                CodeX Intake
+                            </a> — канал для вступающих в CodeX. Там будет вся информация.
+                        </p>
+                    </div>
                 </div>
-            </div>
+
+                <div data-module="join">
+                    <textarea name="module-settings" hidden>
+                        {}
+                    </textarea>
+                </div>
+            <? else: ?>
+                <div class="lab-page__section-description">
+                    Заявки в данный момент не принимаются
+                </div>
+            <? endif ?>
         </div>
     </section>
 
@@ -399,11 +407,6 @@
         </div>
     </section>
 
-    <div data-module="join">
-        <textarea name="module-settings" hidden>
-            {}
-        </textarea>
-    </div>
 </div>
 
 <script src="/public/build/landingLab.bundle.js?v=<?= filemtime("public/build/landingLab.bundle.js") ?>"></script>
