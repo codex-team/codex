@@ -1,9 +1,18 @@
 import path from 'node:path';
+import { createRequire } from 'node:module';
 import dotenv from 'dotenv';
 import MiniCssExtractPlugin from 'mini-css-extract-plugin';
 import ESLintPlugin from 'eslint-webpack-plugin';
 import TerserPlugin from 'terser-webpack-plugin';
 import HawkWebpackPlugin from '@hawk.so/webpack-plugin';
+
+const require = createRequire(import.meta.url);
+
+/**
+ * postcss-apply reads `--name: { }` sets as nested rules.
+ * PostCSS 8 parses them as declarations, so keep the parser shipped with the plugin.
+ */
+const postcssApplyParser = require('postcss-apply/node_modules/postcss').parse;
 
 dotenv.config({ quiet: true });
 
@@ -60,7 +69,14 @@ export default {
                             }
                         }
                     },
-                    'postcss-loader'
+                    {
+                        loader: 'postcss-loader',
+                        options: {
+                            postcssOptions: {
+                                parser: postcssApplyParser
+                            }
+                        }
+                    }
                 ]
             },
             {
